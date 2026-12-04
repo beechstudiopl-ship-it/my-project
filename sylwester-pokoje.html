@@ -1,10 +1,10 @@
 <div style="max-width: 1100px; margin: 0 auto; padding: 0 1rem;">
-<div style="display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 2.5rem; margin-bottom: 3rem;">
+<div style="display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 2.5rem; margin-bottom: 0;">
     <div style="flex: 1 1 400px; min-width: 280px;">
         <h2 class="title-primary text-uppercase h2" style="margin: 0 0 1rem;">Pokoje na Sylwestra w Bieszczadach</h2>
         <div class="content h6">
             <p>Na sylwestrowy pobyt czekają na Was przestronne i przytulne pokoje dwu-, trzy- i czteroosobowe, studia dla czterech i pięciu osób oraz apartamenty z kominkiem. Wygodne miejsce dla siebie znajdą tu pary, rodziny z dziećmi oraz grupy zorganizowane, a wieczory przy kominku to idealny sposób na noworoczny odpoczynek.</p>
-            <p>Zobacz pokoje: <a href="#pokoje-bogdanka" style="color:#000000; font-weight:700; text-decoration:underline;">pokoje w Bogdance ↓</a></p>
+            <p>Zobacz pokoje: <a href="https://bogdankabieszczady.pl/noclegi/" style="color:#000000; font-weight:700; text-decoration:underline;">pokoje w Bogdance →</a></p>
         </div>
     </div>
     <div style="flex: 1 1 400px; min-width: 280px;">
@@ -15,11 +15,11 @@
 </div>
 
 <!-- POKOJE – KARTY (wygląd i dane jak we wtyczce Noclegi Bogdanka) -->
-<div id="pokoje-bogdanka" class="bk-rooms" style="max-width: 1100px; margin: 0 auto 3rem; padding: 0 1rem; scroll-margin-top: 100px;">
+<div id="pokoje-bogdanka" class="bk-rooms" style="max-width: 1100px; margin: 32px auto 3rem; padding: 0 1rem;">
   <div class="bk-rooms-grid">
 
     <article class="bk-room">
-      <a class="bk-room-photo" href="https://bogdankabieszczady.pl/noclegi/" style="background-image:url('https://bogdankabieszczady.pl/wp-content/uploads/2026/12/pokoj-dwojka-dwa-balkonyBez-nazwy.jpg')" aria-label="Pokój 2-osobowy (z balkonem) – zobacz i zarezerwuj"></a>
+      <a class="bk-room-photo" href="https://bogdankabieszczady.pl/noclegi/" style="background-image:url('https://bogdankabieszczady.pl/wp-content/uploads/2026/12/pokoj-dwojka-dwa-balkonyBez-nazwy.jpg')" aria-label="Pokój 2-osobowy (z balkonem) – zobacz i zarezerwuj"><span class="bk-promo">-30% pon–czw</span><span class="bk-gal">5 zdjęć</span></a>
       <div class="bk-room-body">
         <h3>Pokój 2-osobowy (z balkonem)</h3>
         <ul class="bk-feats"><li>Prywatna łazienka</li><li>TV</li><li>Ręczniki</li><li>Kosmetyki jednorazowe</li><li>Lodówka</li><li>Możliwa dostawka</li></ul>
@@ -29,11 +29,11 @@
     </article>
 
     <article class="bk-room">
-      <a class="bk-room-photo" href="https://bogdankabieszczady.pl/noclegi/" style="background-image:url('https://bogdankabieszczady.pl/wp-content/uploads/2026/12/apartamentBez-nazwy.jpg')" aria-label="Apartament (z kominkiem i balkonem) – zobacz i zarezerwuj"></a>
+      <a class="bk-room-photo" href="https://bogdankabieszczady.pl/noclegi/" style="background-image:url('https://bogdankabieszczady.pl/wp-content/uploads/2026/12/widok-na-balkon-wejscie-do-pokoju-scaled.jpg')" aria-label="Pokój 2-osobowy (z balkonem) – zobacz i zarezerwuj"><span class="bk-promo">-30% pon–czw</span><span class="bk-gal">6 zdjęć</span></a>
       <div class="bk-room-body">
-        <h3>Apartament (z kominkiem i balkonem)</h3>
-        <ul class="bk-feats"><li>Salon z kominkiem</li><li>Sypialnia</li><li>Balkon</li><li>Prywatna łazienka</li><li>TV</li><li>Ręczniki</li><li>Kosmetyki jednorazowe</li><li>Lodówka</li><li>Możliwa dostawka</li></ul>
-        <div class="bk-price"><b>600 zł.</b> <span class="bk-per">/ doba</span><small>śniadanie w cenie</small></div>
+        <h3>Pokój 2-osobowy (z balkonem)</h3>
+        <ul class="bk-feats"><li>Prywatna łazienka</li><li>TV</li><li>Ręczniki</li><li>Kosmetyki jednorazowe</li><li>Lodówka</li><li>Możliwa dostawka</li></ul>
+        <div class="bk-price"><b>350 zł.</b> <span class="bk-per">/ doba</span><small>śniadanie w cenie</small></div>
         <a class="bk-btn" href="https://bogdankabieszczady.pl/noclegi/">Rezerwuj</a>
       </div>
     </article>
@@ -43,14 +43,17 @@
 
 <style>
   .bk-rooms-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .bk-room { display: flex; background: #ffffff; border: 1px solid #e0ded4; border-radius: 8px; overflow: hidden; min-width: 0; }
-  .bk-room-photo { flex: 0 0 39%; min-height: 260px; background: #eee center / cover no-repeat; display: block; }
+  .bk-room { display: flex; background: #ffffff; border: 1px solid #e0ded4; border-radius: 8px; overflow: hidden; min-width: 0; position: relative; cursor: pointer; }
+  .bk-btn::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .bk-room-photo { flex: 0 0 39%; min-height: 260px; background: #eee center / cover no-repeat; display: block; position: relative; }
+  .bk-promo { position: absolute; top: 6px; left: 6px; background: #be8e58; color: #fff; border-radius: 5px; padding: 2px 7px; font-size: 10px; font-weight: 700; line-height: 14px; }
+  .bk-gal { position: absolute; right: 6px; bottom: 6px; background: rgba(20,28,24,.72); color: #fff; border-radius: 5px; padding: 2px 8px; font-size: 11px; font-weight: 600; line-height: 16px; }
   .bk-room-body { flex: 1; min-width: 0; padding: 20px 24px 24px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
   .bk-room h3 { margin: 0 0 12px; font-size: 20px; line-height: 1.3; font-weight: 600; text-transform: none; letter-spacing: 0; color: #22302a; }
   .bk-rooms .bk-feats { list-style: none; display: flex; flex-wrap: wrap; margin: 0 0 14px; padding: 0 0 14px; border-bottom: 1px solid #e0ded4; width: 100%; font-size: 15px; line-height: 26px; color: #64716a; }
   .bk-rooms .bk-feats li { list-style: none; white-space: nowrap; margin: 0; padding: 0; background: none; }
   .bk-rooms .bk-feats li::before { content: none; }
-  .bk-rooms .bk-feats li + li::before { content: "·"; display: inline; position: static; margin: 0 8px; color: #b9b9ae; background: none; width: auto; height: auto; }
+  .bk-rooms .bk-feats li:not(:last-child)::after { content: "·"; display: inline; position: static; margin: 0 8px; color: #b9b9ae; background: none; width: auto; height: auto; }
   .bk-price { margin: 0 0 14px; color: #22302a; }
   .bk-price b { font-size: 24px; line-height: 30px; font-weight: 600; }
   .bk-price .bk-per { font-size: 15px; color: #64716a; }
