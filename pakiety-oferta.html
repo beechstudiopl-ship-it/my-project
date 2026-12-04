@@ -1,0 +1,337 @@
+<!-- PAKIETY INDYWIDUALNE - TABY DESKTOP + SELECT MOBILE (TABY TYMCZASOWO UKRYTE) -->
+
+<div style="max-width: 1100px; margin: 0 auto; padding: 0 1rem;">
+
+  <!-- NAGŁÓWEK -->
+  <div style="text-align: center; margin-bottom: 2.5rem;">
+    <p class="subtitle-primary color-secondary h5" style="margin-bottom: 0.5rem;">Oferta</p>
+    <h2 class="title-primary text-uppercase h2">Pakiety świąteczne, sylwestrowe, ferie w Bieszczadach</h2>
+  </div>
+
+  <!-- TABY - DESKTOP ONLY -->
+  <div id="desktopTabs" style="display: flex; gap: 12px; margin-bottom: 2rem; border-bottom: 2px solid #e0ded4; flex-wrap: wrap;">
+    <button class="pkg-tab pkg-tab-active" onclick="switchPkgTab(this, 'wszystkie')" style="padding: 16px 24px; border: none; cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.3s ease; text-transform: uppercase; background: #374941; color: #fff; border-bottom: 3px solid #374941;">Wszystkie oferty</button>
+
+    <button class="pkg-tab" onclick="switchPkgTab(this, 'dostepne')" style="padding: 16px 24px; border: none; cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.3s ease; text-transform: uppercase; background: transparent; color: #374941; border-bottom: 3px solid transparent;">Dostępne teraz</button>
+
+    <button class="pkg-tab" onclick="switchPkgTab(this, 'wkrotce')" style="padding: 16px 24px; border: none; cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.3s ease; text-transform: uppercase; background: transparent; color: #374941; border-bottom: 3px solid transparent;">Wkrótce</button>
+  </div>
+
+  <!-- SELECT - MOBILE ONLY -->
+  <div id="mobileTabSelect" style="position: relative; display: none; margin-bottom: 2rem;">
+    <select style="width: 100%; padding: 14px 16px; padding-right: 40px; border: 1px solid #e0ded4; border-radius: 4px; font-size: 14px; background: #ffffff; color: #374941; cursor: pointer; -webkit-appearance: none; appearance: none; font-weight: 600;" onchange="switchTabMobile(this.value)">
+      <option value="wszystkie">Wszystkie oferty</option>
+      <option value="dostepne">Dostępne teraz</option>
+      <option value="wkrotce">Wkrótce</option>
+    </select>
+    <svg style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; width: 20px; height: 20px;" viewBox="0 0 24 24" fill="none" stroke="#374941" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </div>
+
+  <!-- TAB 1: WSZYSTKIE OFERTY -->
+  <div class="pkg-tab-content" id="wszystkie" style="display: block; margin-bottom: 3rem;">
+    <div class="pkg-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+
+      <!-- BOŻE NARODZENIE -->
+      <div style="border: 1px solid #e0ded4; border-radius: 4px; overflow: hidden; background: #ffffff;">
+        <img decoding="async" src="https://bogdankabieszczady.pl/wp-content/uploads/2026/10/swieta-w-bieszczadach.png" alt="Boże Narodzenie w Bieszczadach" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+        <div style="padding: 1.5rem; text-align: center;">
+          <p class="subtitle-primary color-secondary h6" style="margin-bottom: 0.5rem;">Pakiet</p>
+          <h3 class="title-primary text-uppercase h3" style="margin-bottom: 0.75rem;">Boże Narodzenie w Bieszczadach</h3>
+          <p class="content h6" style="margin-bottom: 0.25rem;"><strong>Pakiet 5 dni (4 noce)</strong></p>
+          <p class="content h6" style="margin-bottom: 0.25rem;"><strong>od 999 zł</strong></p>
+          <p style="margin: 0 0 1.5rem; font-size: 12px; line-height: 1.4; color: #999;">Dla grup powyżej 10 osób możliwa negocjacja</p>
+          <a href="https://bogdankabieszczady.pl/o/boze-narodzenie-w-bieszczadach/" class="btn btn-main btn-main-alt" style="display: inline-block;">Sprawdź ofertę</a>
+        </div>
+      </div>
+
+      <!-- SYLWESTER -->
+      <div style="border: 1px solid #e0ded4; border-radius: 4px; overflow: hidden; background: #ffffff;">
+        <img decoding="async" src="https://bogdankabieszczady.pl/wp-content/uploads/2026/10/Gemini_Generated_Image_26hadt26hadt26ha.jpg" alt="Sylwester w Bieszczadach" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+        <div style="padding: 1.5rem; text-align: center;">
+          <p class="subtitle-primary color-secondary h6" style="margin-bottom: 0.5rem;">Pakiet</p>
+          <h3 class="title-primary text-uppercase h3" style="margin-bottom: 0.75rem;">Sylwester w Bieszczadach</h3>
+          <p class="content h6" style="margin-bottom: 0.25rem;"><strong>Pakiet 4 dni (3 noce)</strong></p>
+          <p class="content h6" style="margin-bottom: 0.25rem;"><strong>od 990 zł</strong></p>
+          <p style="margin: 0 0 1.5rem; font-size: 12px; line-height: 1.4; color: #999;">Dla grup powyżej 10 osób możliwa negocjacja</p>
+          <a href="https://bogdankabieszczady.pl/o/sylwester-bieszczady/" class="btn btn-main btn-main-alt" style="display: inline-block;">Sprawdź ofertę</a>
+        </div>
+      </div>
+
+      <!-- FERIE -->
+      <div style="border: 1px solid #e0ded4; border-radius: 4px; overflow: hidden; background: #ffffff;">
+        <img decoding="async" loading="lazy" src="https://bogdankabieszczady.pl/wp-content/uploads/2023/09/ferie-zimowe-2022.jpg" alt="Ferie w Bieszczadach" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+        <div style="padding: 1.5rem; text-align: center;">
+          <p class="subtitle-primary color-secondary h6" style="margin-bottom: 0.5rem;">Pakiet</p>
+          <h3 class="title-primary text-uppercase h3" style="margin-bottom: 0.75rem;">Ferie w Bieszczadach</h3>
+          <p class="content h6" style="margin-bottom: 0.25rem;"><strong>Pobyt 3, 5 lub 7 dni</strong></p>
+          <p class="content h6" style="margin-bottom: 1.5rem;"><strong>od 492,00 zł</strong></p>
+          <a href="https://bogdankabieszczady.pl/o/ferie-w-bieszczadach-2027/" class="btn btn-main btn-main-alt" style="display: inline-block;">Sprawdź ofertę</a>
+        </div>
+      </div>
+
+      <!-- TANIEJ W TYGODNIU -->
+      <div style="border: 1px solid #e0ded4; border-radius: 4px; overflow: hidden; background: #ffffff;">
+        <img decoding="async" loading="lazy" src="https://bogdankabieszczady.pl/wp-content/uploads/2026/10/wizytowka-google-1200x900-2.png" alt="Taniej w tygodniu do 30%" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+        <div style="padding: 1.5rem; text-align: center;">
+          <p class="subtitle-primary color-secondary h6" style="margin-bottom: 0.5rem;">Promocja</p>
+          <h3 class="title-primary text-uppercase h3" style="margin-bottom: 0.75rem;">Taniej w tygodniu</h3>
+          <p class="content h6" style="margin-bottom: 1.5rem;"><strong>Do 30% taniej</strong></p>
+          <a href="https://bogdankabieszczady.pl/o/taniej-w-tygodniu-do-30/" class="btn btn-main btn-main-alt" style="display: inline-block;">Sprawdź ofertę</a>
+        </div>
+      </div>
+
+      <!-- BOGDANKA -->
+      <div style="border: 1px solid #e0ded4; border-radius: 4px; overflow: hidden; background: #ffffff;">
+        <img decoding="async" src="https://bogdankabieszczady.pl/wp-content/uploads/2026/09/aaaaaaaaaaaa718792252_1860593805193076_8585753272968549427_n.jpg" alt="Bogdanka" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+        <div style="padding: 1.5rem; text-align: center;">
+          <p class="subtitle-primary color-secondary h6" style="margin-bottom: 0.5rem;">Pakiet</p>
+          <h3 class="title-primary text-uppercase h3" style="margin-bottom: 0.75rem;">Bogdanka</h3>
+          <p class="content h6" style="margin-bottom: 1.5rem;"><strong>135 miejsc noclegowych · Pełne wyżywienie · Relaksujące SPA</strong></p>
+          <a href="https://bogdankabieszczady.pl/o/bogdanka-bieszczady-karczma-spa-noclegi/" class="btn btn-main btn-main-alt" style="display: inline-block;">Sprawdź ofertę</a>
+        </div>
+      </div>
+
+      <!-- WAKACJE (WKRÓTCE) - link: https://bogdankabieszczady.pl/o/wakacje/ -->
+      <div style="position: relative; border: 1px solid #e0ded4; border-radius: 4px; overflow: hidden; background: #ffffff;">
+        <div style="position: absolute; top: 12px; right: 12px; background: #be8e58; color: #ffffff; padding: 6px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; z-index: 10;">Wkrótce</div>
+        <img decoding="async" loading="lazy" src="https://bogdankabieszczady.pl/wp-content/uploads/2026/05/AdobeStock_371202590-scaled.jpeg" alt="Wakacje" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+        <div style="padding: 1.5rem; text-align: center;">
+          <p class="subtitle-primary color-secondary h6" style="margin-bottom: 0.5rem;">Pakiet</p>
+          <h3 class="title-primary text-uppercase h3" style="margin-bottom: 0.75rem;">Wakacje</h3>
+          <p class="content h6" style="margin-bottom: 1.5rem;"><strong>5-7 dni · od 200 zł/dobę</strong></p>
+          <span class="btn btn-main btn-main-alt" style="display: inline-block; pointer-events: none; cursor: default;">Oferta wkrótce</span>
+        </div>
+      </div>
+
+      <!-- WIELKANOC (WKRÓTCE) - link: https://bogdankabieszczady.pl/o/wielkanoc-w-bieszczadach/ -->
+      <div style="position: relative; border: 1px solid #e0ded4; border-radius: 4px; overflow: hidden; background: #ffffff;">
+        <div style="position: absolute; top: 12px; right: 12px; background: #be8e58; color: #ffffff; padding: 6px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; z-index: 10;">Wkrótce</div>
+        <img decoding="async" loading="lazy" src="https://bogdankabieszczady.pl/wp-content/uploads/2026/09/ASASASASASASAS488620653_1474909613761499_8256777262147775600_n.jpg" alt="Wielkanoc" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+        <div style="padding: 1.5rem; text-align: center;">
+          <p class="subtitle-primary color-secondary h6" style="margin-bottom: 0.5rem;">Pakiet</p>
+          <h3 class="title-primary text-uppercase h3" style="margin-bottom: 0.75rem;">Wielkanoc</h3>
+          <p class="content h6" style="margin-bottom: 1.5rem; font-size: 12px; color: #999;">Dostępna 2 miesiące przed</p>
+          <span class="btn btn-main btn-main-alt" style="display: inline-block; pointer-events: none; cursor: default;">Oferta wkrótce</span>
+        </div>
+      </div>
+
+      <!-- MAJÓWKA (WKRÓTCE) - link: https://bogdankabieszczady.pl/o/majowka-2027/ -->
+      <div style="position: relative; border: 1px solid #e0ded4; border-radius: 4px; overflow: hidden; background: #ffffff;">
+        <div style="position: absolute; top: 12px; right: 12px; background: #be8e58; color: #ffffff; padding: 6px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; z-index: 10;">Wkrótce</div>
+        <img decoding="async" loading="lazy" src="https://bogdankabieszczady.pl/wp-content/uploads/2026/04/AdobeStock_1016239753-scaled.jpeg" alt="Majówka" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+        <div style="padding: 1.5rem; text-align: center;">
+          <p class="subtitle-primary color-secondary h6" style="margin-bottom: 0.5rem;">Pakiet</p>
+          <h3 class="title-primary text-uppercase h3" style="margin-bottom: 0.75rem;">Majówka</h3>
+          <p class="content h6" style="margin-bottom: 1.5rem; font-size: 12px; color: #999;">Dostępna 2 miesiące przed</p>
+          <span class="btn btn-main btn-main-alt" style="display: inline-block; pointer-events: none; cursor: default;">Oferta wkrótce</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAB 2: DOSTĘPNE TERAZ -->
+  <div class="pkg-tab-content" id="dostepne" style="display: none; margin-bottom: 3rem;">
+    <div class="pkg-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+
+      <!-- BOŻE NARODZENIE -->
+      <div style="border: 1px solid #e0ded4; border-radius: 4px; overflow: hidden; background: #ffffff;">
+        <img decoding="async" loading="lazy" src="https://bogdankabieszczady.pl/wp-content/uploads/2026/10/swieta-w-bieszczadach.png" alt="Boże Narodzenie w Bieszczadach" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+        <div style="padding: 1.5rem; text-align: center;">
+          <p class="subtitle-primary color-secondary h6" style="margin-bottom: 0.5rem;">Pakiet</p>
+          <h3 class="title-primary text-uppercase h3" style="margin-bottom: 0.75rem;">Boże Narodzenie w Bieszczadach</h3>
+          <p class="content h6" style="margin-bottom: 0.25rem;"><strong>Pakiet 5 dni (4 noce)</strong></p>
+          <p class="content h6" style="margin-bottom: 0.25rem;"><strong>od 999 zł</strong></p>
+          <p style="margin: 0 0 1.5rem; font-size: 12px; line-height: 1.4; color: #999;">Dla grup powyżej 10 osób możliwa negocjacja</p>
+          <a href="https://bogdankabieszczady.pl/o/boze-narodzenie-w-bieszczadach/" class="btn btn-main btn-main-alt" style="display: inline-block;">Sprawdź ofertę</a>
+        </div>
+      </div>
+
+      <!-- SYLWESTER -->
+      <div style="border: 1px solid #e0ded4; border-radius: 4px; overflow: hidden; background: #ffffff;">
+        <img decoding="async" loading="lazy" src="https://bogdankabieszczady.pl/wp-content/uploads/2026/10/Gemini_Generated_Image_26hadt26hadt26ha.jpg" alt="Sylwester w Bieszczadach" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+        <div style="padding: 1.5rem; text-align: center;">
+          <p class="subtitle-primary color-secondary h6" style="margin-bottom: 0.5rem;">Pakiet</p>
+          <h3 class="title-primary text-uppercase h3" style="margin-bottom: 0.75rem;">Sylwester w Bieszczadach</h3>
+          <p class="content h6" style="margin-bottom: 0.25rem;"><strong>Pakiet 4 dni (3 noce)</strong></p>
+          <p class="content h6" style="margin-bottom: 0.25rem;"><strong>od 990 zł</strong></p>
+          <p style="margin: 0 0 1.5rem; font-size: 12px; line-height: 1.4; color: #999;">Dla grup powyżej 10 osób możliwa negocjacja</p>
+          <a href="https://bogdankabieszczady.pl/o/sylwester-bieszczady/" class="btn btn-main btn-main-alt" style="display: inline-block;">Sprawdź ofertę</a>
+        </div>
+      </div>
+
+      <!-- FERIE -->
+      <div style="border: 1px solid #e0ded4; border-radius: 4px; overflow: hidden; background: #ffffff;">
+        <img decoding="async" loading="lazy" src="https://bogdankabieszczady.pl/wp-content/uploads/2023/09/ferie-zimowe-2022.jpg" alt="Ferie w Bieszczadach" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+        <div style="padding: 1.5rem; text-align: center;">
+          <p class="subtitle-primary color-secondary h6" style="margin-bottom: 0.5rem;">Pakiet</p>
+          <h3 class="title-primary text-uppercase h3" style="margin-bottom: 0.75rem;">Ferie w Bieszczadach</h3>
+          <p class="content h6" style="margin-bottom: 0.25rem;"><strong>Pobyt 3, 5 lub 7 dni</strong></p>
+          <p class="content h6" style="margin-bottom: 1.5rem;"><strong>od 492,00 zł</strong></p>
+          <a href="https://bogdankabieszczady.pl/o/ferie-w-bieszczadach-2027/" class="btn btn-main btn-main-alt" style="display: inline-block;">Sprawdź ofertę</a>
+        </div>
+      </div>
+
+      <!-- TANIEJ W TYGODNIU -->
+      <div style="border: 1px solid #e0ded4; border-radius: 4px; overflow: hidden; background: #ffffff;">
+        <img decoding="async" loading="lazy" src="https://bogdankabieszczady.pl/wp-content/uploads/2026/10/wizytowka-google-1200x900-2.png" alt="Taniej w tygodniu do 30%" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+        <div style="padding: 1.5rem; text-align: center;">
+          <p class="subtitle-primary color-secondary h6" style="margin-bottom: 0.5rem;">Promocja</p>
+          <h3 class="title-primary text-uppercase h3" style="margin-bottom: 0.75rem;">Taniej w tygodniu</h3>
+          <p class="content h6" style="margin-bottom: 1.5rem;"><strong>Do 30% taniej</strong></p>
+          <a href="https://bogdankabieszczady.pl/o/taniej-w-tygodniu-do-30/" class="btn btn-main btn-main-alt" style="display: inline-block;">Sprawdź ofertę</a>
+        </div>
+      </div>
+
+      <!-- BOGDANKA -->
+      <div style="border: 1px solid #e0ded4; border-radius: 4px; overflow: hidden; background: #ffffff;">
+        <img decoding="async" loading="lazy" src="https://bogdankabieszczady.pl/wp-content/uploads/2026/09/aaaaaaaaaaaa718792252_1860593805193076_8585753272968549427_n.jpg" alt="Bogdanka" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+        <div style="padding: 1.5rem; text-align: center;">
+          <p class="subtitle-primary color-secondary h6" style="margin-bottom: 0.5rem;">Pakiet</p>
+          <h3 class="title-primary text-uppercase h3" style="margin-bottom: 0.75rem;">Bogdanka</h3>
+          <p class="content h6" style="margin-bottom: 1.5rem;"><strong>135 miejsc noclegowych · Pełne wyżywienie · Relaksujące SPA</strong></p>
+          <a href="https://bogdankabieszczady.pl/o/bogdanka-bieszczady-karczma-spa-noclegi/" class="btn btn-main btn-main-alt" style="display: inline-block;">Sprawdź ofertę</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAB 3: WKRÓTCE -->
+  <div class="pkg-tab-content" id="wkrotce" style="display: none; margin-bottom: 3rem;">
+    <div class="pkg-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+
+      <!-- WAKACJE (WKRÓTCE) -->
+      <div style="position: relative; border: 1px solid #e0ded4; border-radius: 4px; overflow: hidden; background: #ffffff;">
+        <div style="position: absolute; top: 12px; right: 12px; background: #be8e58; color: #ffffff; padding: 6px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; z-index: 10;">Wkrótce</div>
+        <img decoding="async" loading="lazy" src="https://bogdankabieszczady.pl/wp-content/uploads/2026/05/AdobeStock_371202590-scaled.jpeg" alt="Wakacje" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+        <div style="padding: 1.5rem; text-align: center;">
+          <p class="subtitle-primary color-secondary h6" style="margin-bottom: 0.5rem;">Pakiet</p>
+          <h3 class="title-primary text-uppercase h3" style="margin-bottom: 0.75rem;">Wakacje</h3>
+          <p class="content h6" style="margin-bottom: 1.5rem;"><strong>5-7 dni · od 200 zł/dobę</strong></p>
+          <span class="btn btn-main btn-main-alt" style="display: inline-block; pointer-events: none; cursor: default;">Oferta wkrótce</span>
+        </div>
+      </div>
+
+      <!-- WIELKANOC (WKRÓTCE) -->
+      <div style="position: relative; border: 1px solid #e0ded4; border-radius: 4px; overflow: hidden; background: #ffffff;">
+        <div style="position: absolute; top: 12px; right: 12px; background: #be8e58; color: #ffffff; padding: 6px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; z-index: 10;">Wkrótce</div>
+        <img decoding="async" loading="lazy" src="https://bogdankabieszczady.pl/wp-content/uploads/2026/09/ASASASASASASAS488620653_1474909613761499_8256777262147775600_n.jpg" alt="Wielkanoc" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+        <div style="padding: 1.5rem; text-align: center;">
+          <p class="subtitle-primary color-secondary h6" style="margin-bottom: 0.5rem;">Pakiet</p>
+          <h3 class="title-primary text-uppercase h3" style="margin-bottom: 0.75rem;">Wielkanoc</h3>
+          <p class="content h6" style="margin-bottom: 1.5rem; font-size: 12px; color: #999;">Dostępna 2 miesiące przed</p>
+          <span class="btn btn-main btn-main-alt" style="display: inline-block; pointer-events: none; cursor: default;">Oferta wkrótce</span>
+        </div>
+      </div>
+
+      <!-- MAJÓWKA (WKRÓTCE) -->
+      <div style="position: relative; border: 1px solid #e0ded4; border-radius: 4px; overflow: hidden; background: #ffffff;">
+        <div style="position: absolute; top: 12px; right: 12px; background: #be8e58; color: #ffffff; padding: 6px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; z-index: 10;">Wkrótce</div>
+        <img decoding="async" loading="lazy" src="https://bogdankabieszczady.pl/wp-content/uploads/2026/04/AdobeStock_1016239753-scaled.jpeg" alt="Majówka" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+        <div style="padding: 1.5rem; text-align: center;">
+          <p class="subtitle-primary color-secondary h6" style="margin-bottom: 0.5rem;">Pakiet</p>
+          <h3 class="title-primary text-uppercase h3" style="margin-bottom: 0.75rem;">Majówka</h3>
+          <p class="content h6" style="margin-bottom: 1.5rem; font-size: 12px; color: #999;">Dostępna 2 miesiące przed</p>
+          <span class="btn btn-main btn-main-alt" style="display: inline-block; pointer-events: none; cursor: default;">Oferta wkrótce</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+function switchPkgTab(button, tabId) {
+  const allTabs = document.querySelectorAll('.pkg-tab-content');
+  const allBtns = document.querySelectorAll('.pkg-tab');
+
+  allTabs.forEach(tab => {
+    tab.style.display = 'none';
+  });
+
+  allBtns.forEach(btn => {
+    btn.style.background = 'transparent';
+    btn.style.color = '#374941';
+    btn.style.borderBottom = '3px solid transparent';
+    btn.classList.remove('pkg-tab-active');
+  });
+
+  document.getElementById(tabId).style.display = 'block';
+  button.style.background = '#374941';
+  button.style.color = '#fff';
+  button.style.borderBottom = '3px solid #374941';
+  button.classList.add('pkg-tab-active');
+}
+
+function switchTabMobile(tabId) {
+  const allTabs = document.querySelectorAll('.pkg-tab-content');
+  allTabs.forEach(tab => {
+    tab.style.display = 'none';
+  });
+  document.getElementById(tabId).style.display = 'block';
+}
+</script>
+
+<!-- RESPONSIVE CSS -->
+<style>
+  /* PRZYCISKI W JEDNEJ LINII (bez schodków) */
+  .pkg-grid > div {
+    display: flex;
+    flex-direction: column;
+  }
+  .pkg-grid > div > div:last-child {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .pkg-grid > div > div:last-child > .btn {
+    margin-top: auto;
+  }
+
+  /* DESKTOP: Taby pokazane, select ukryty */
+  @media (min-width: 769px) {
+    #desktopTabs {
+      display: flex !important;
+    }
+
+    #mobileTabSelect {
+      display: none !important;
+    }
+  }
+
+  /* MOBILE: Select pokazany, taby ukryte */
+  @media (max-width: 768px) {
+    #desktopTabs {
+      display: none !important;
+    }
+
+    #mobileTabSelect {
+      display: block !important;
+    }
+  }
+
+  /* Grid responsive */
+  @media (max-width: 1024px) {
+    .pkg-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .pkg-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  /* TABY TYMCZASOWO UKRYTE - aby je przywrócić, usuń tę regułę */
+  #desktopTabs,
+  #mobileTabSelect {
+    display: none !important;
+  }
+</style>
