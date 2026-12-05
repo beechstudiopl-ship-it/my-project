@@ -1,0 +1,78 @@
+<!-- WYSZUKIWARKA NOCLEGÓW – prowadzi do https://bogdankabieszczady.pl/noclegi/ z wybranymi datami -->
+<div class="bk-search-wrap" style="max-width: 1100px; margin: 0 auto 3rem; padding: 0 1rem;">
+  <div style="text-align: center; margin-bottom: 1.5rem;">
+    <p class="subtitle-primary color-secondary h5" style="margin-bottom: 0.5rem;">Sprawdź dostępność</p>
+    <h2 class="title-primary text-uppercase h2" style="margin: 0;">Zarezerwuj nocleg w Bieszczadach</h2>
+  </div>
+
+  <form class="bk-search" action="https://bogdankabieszczady.pl/noclegi/" method="get" novalidate>
+    <label class="bk-f bk-date"><span class="bk-l">Przyjazd</span><span class="bk-v">Dodaj datę</span><input type="date" name="przyjazd" aria-label="Przyjazd" required></label>
+    <label class="bk-f bk-date"><span class="bk-l">Wyjazd</span><span class="bk-v">Dodaj datę</span><input type="date" name="wyjazd" aria-label="Wyjazd" required></label>
+    <label class="bk-f bk-sel"><span class="bk-l">Dorośli</span><select name="dorosli"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option></select></label>
+    <label class="bk-f bk-sel"><span class="bk-l">Dzieci</span><select name="dzieci"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+    <div class="bk-board" role="radiogroup" aria-label="Wyżywienie">
+      <span class="bk-l">Wyżywienie</span>
+      <label><input type="radio" name="wyzywienie" value="BB" checked><span>Ze śniadaniem (w cenie)</span></label>
+      <label><input type="radio" name="wyzywienie" value="HB"><span>Śniadanie + obiad (+45 zł. / os.)</span></label>
+    </div>
+    <button class="bk-go" type="submit">Sprawdź dostępność</button>
+    <p class="bk-hint" aria-live="polite"></p>
+  </form>
+</div>
+
+<style>
+  .bk-search { background: #fff; border-radius: 5px; box-shadow: 0 10px 30px rgba(34,48,42,.14); padding: 12px; display: grid; gap: 8px; grid-template-columns: 1fr 1fr; font-family: inherit; }
+  .bk-search .bk-f { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 6px; height: 64px; margin: 0; padding: 0 14px; border: 1px solid #e0ded4; border-radius: 5px; background: #fff; min-width: 0; cursor: pointer; transition: border-color .2s; }
+  .bk-search .bk-f:focus-within { border-color: #374941; box-shadow: inset 0 0 0 1px #374941; }
+  .bk-search .bk-l { font-size: 11px; line-height: 1; font-weight: 600; color: #64716a; letter-spacing: 1px; text-transform: uppercase; }
+  .bk-search .bk-f input, .bk-search .bk-f select { appearance: none; -webkit-appearance: none; border: 0; background: transparent; padding: 0; margin: 0; height: 22px; line-height: 22px; font-family: inherit; font-size: 15px; font-weight: 600; line-height: 22px; color: #000; width: 100%; min-width: 0; outline: none; box-shadow: none; cursor: pointer; }
+  .bk-search .bk-v { display: block; height: 22px; line-height: 22px; font-size: 15px; font-weight: 600; color: #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bk-search .bk-v.empty { color: #64716a; font-weight: 400; }
+  .bk-search .bk-date input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; z-index: 1; }
+  .bk-search .bk-sel select { padding-right: 22px; }
+  .bk-search .bk-sel::after { content: ""; position: absolute; right: 16px; bottom: 21px; width: 7px; height: 7px; border: solid #64716a; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }
+  .bk-search .bk-go { grid-column: 1 / -1; height: 56px; border: 0; border-radius: 5px; background: #be8e58; color: #fff; font-family: inherit; font-size: 15px; font-weight: 600; padding: 0 32px; cursor: pointer; transition: background .2s; }
+  .bk-search .bk-go:hover { background: #a97b48; }
+  .bk-search .bk-board { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 4px 2px 6px; }
+  .bk-search .bk-board label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #000; white-space: nowrap; cursor: pointer; }
+  .bk-search .bk-board input { appearance: none; -webkit-appearance: none; margin: 0; width: 16px; height: 16px; border: 1px solid #be8e58; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; cursor: pointer; }
+  .bk-search .bk-board input::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #be8e58; opacity: 0; }
+  .bk-search .bk-board input:checked::after { opacity: 1; }
+  .bk-search .bk-board input:focus-visible { outline: 2px solid #be8e58; outline-offset: 2px; }
+  @media (max-width: 899px) { .bk-search .bk-board .bk-l { flex-basis: 100%; } }
+  .bk-search .bk-hint { grid-column: 1 / -1; margin: 0; font-size: 13px; color: #b3261e; }
+  .bk-search .bk-hint:empty { display: none; }
+  @media (min-width: 900px) {
+    .bk-search { grid-template-columns: 1fr 1fr 150px 150px auto; }
+    .bk-search .bk-go { grid-column: 5; grid-row: 1; height: 64px; }
+    .bk-search .bk-board { grid-row: 2; }
+  }
+</style>
+
+<script>
+(function () {
+  var forms = document.querySelectorAll('.bk-search');
+  forms.forEach(function (f) {
+    if (f.dataset.bk) return; f.dataset.bk = 1;
+    var a = f.elements.przyjazd, d = f.elements.wyjazd, hint = f.querySelector('.bk-hint');
+    function iso(x) { return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }
+    var MON = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
+    function show(inp) { var v = inp.parentNode.querySelector('.bk-v'), x = inp.value.split('-'); v.textContent = inp.value ? +x[2] + ' ' + MON[x[1] - 1] + ' ' + x[0] : 'Dodaj datę'; v.classList.toggle('empty', !inp.value); }
+    [a, d].forEach(function (inp) { show(inp); inp.addEventListener('click', function () { try { inp.showPicker(); } catch (e) {} }); });
+    var t = new Date(), today = iso(t);
+    a.min = today; d.min = iso(new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1));
+    a.addEventListener('change', function () {
+      if (!a.value) return;
+      var p = a.value.split('-'), n = new Date(+p[0], p[1] - 1, +p[2] + 1);
+      d.min = iso(n);
+      if (!d.value || d.value <= a.value) d.value = iso(n);
+      show(a); show(d); hint.textContent = '';
+    });
+    d.addEventListener('change', function () { show(d); hint.textContent = ''; });
+    f.addEventListener('submit', function (e) {
+      if (!a.value || !d.value) { e.preventDefault(); hint.textContent = 'Wybierz datę przyjazdu i wyjazdu.'; return; }
+      if (d.value <= a.value) { e.preventDefault(); hint.textContent = 'Data wyjazdu musi być po dacie przyjazdu.'; }
+    });
+  });
+})();
+</script>
