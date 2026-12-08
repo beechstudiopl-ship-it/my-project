@@ -8,6 +8,7 @@
     <label class="bk-f bk-date"><span class="bk-l">Przyjazd</span><span class="bk-v">Dodaj datę</span><input type="date" name="przyjazd" aria-label="Przyjazd" required></label>
     <label class="bk-f bk-date"><span class="bk-l">Wyjazd</span><span class="bk-v">Dodaj datę</span><input type="date" name="wyjazd" aria-label="Wyjazd" required></label>
     <label class="bk-f bk-sel"><span class="bk-l">Dorośli</span><select name="dorosli"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option></select></label>
+    <label class="bk-f bk-sel"><span class="bk-l">Dzieci</span><select name="dzieci"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
     <p class="bk-info">Śniadanie wliczone w cenę</p>
     <button class="bk-go" type="submit">Sprawdź dostępność</button>
     <p class="bk-hint" aria-live="polite"></p>
@@ -30,10 +31,9 @@
   .bk-search .bk-info { grid-column: 1 / -1; margin: 0; padding: 4px 2px 6px; font-size: 13px; line-height: 18px; font-weight: 600; color: #000; }
   .bk-search .bk-hint { grid-column: 1 / -1; margin: 0; font-size: 13px; color: #b3261e; }
   .bk-search .bk-hint:empty { display: none; }
-  @media (max-width: 899px) { .bk-search .bk-sel { grid-column: 1 / -1; } }
   @media (min-width: 900px) {
-    .bk-search { grid-template-columns: 1fr 1fr 150px auto; }
-    .bk-search .bk-go { grid-column: 4; grid-row: 1; height: 64px; }
+    .bk-search { grid-template-columns: 1fr 1fr 130px 130px auto; }
+    .bk-search .bk-go { grid-column: 5; grid-row: 1; height: 64px; }
     .bk-search .bk-info { grid-row: 2; padding-bottom: 2px; }
     }
 </style>
