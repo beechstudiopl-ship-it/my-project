@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Bogdanka – Noclegi i rezerwacje (pełna wersja)
  * Description: Strona noclegów: wyszukiwarka z kalendarzem, pokoje, pakiety (Sylwester, ferie), galeria, opinie, FAQ. Rezerwacja jako zapytanie mailem do recepcji – bez płatności. Shortcode: [bogdanka_noclegi]
- * Version: 1.5.8
+ * Version: 1.5.9
  * Author: Bogdanka Bieszczady
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('BNR_VER', '1.5.8');
+define('BNR_VER', '1.5.9');
 define('BNR_OPT', 'bnr_settings');
 define('BNR_TPL', 'bnr-osobna.php');
 
@@ -138,7 +138,7 @@ function bnr_cfg()
         'privacy'      => home_url('/polityka-prywatnosci/'),
         'phone'        => $o['phone'],
         'pkgPrices'    => array(
-            'syl'   => array('groups' => array(array('Dorośli', 1789))),
+            'syl'   => array('groups' => array(array('Dorośli', 1599))),
             'ferie' => array('variants' => array(
                 array('nights' => 2, 'label' => 'Pobyt 3-dniowy', 'groups' => array(array('Dorośli', 753), array('Dzieci 11–16 lat', 654), array('Dzieci 5–10 lat', 492), array('Dzieci do 4 lat', 0))),
                 array('nights' => 4, 'label' => 'Pobyt 5-dniowy', 'groups' => array(array('Dorośli', 1095), array('Dzieci 11–16 lat', 945), array('Dzieci 5–10 lat', 695), array('Dzieci do 4 lat', 0))),
