@@ -7,7 +7,7 @@
   var SINGLE = C.single == null ? 175 : C.single;  // 1 osoba w pokoju 2-osobowym: zł. za dobę ze śniadaniem
   var PKGS = [
     { id: 'bn', name: 'Boże Narodzenie', meta: 'Pakiet 5 dni (4 noce)', url: 'https://bogdankabieszczady.pl/o/boze-narodzenie-w-bieszczadach/', a: '2026-12-23', d: '2026-12-27', img: IMG + '/img-9f4eb90f.jpg' },
-    { id: 'syl', name: 'Sylwester w Bieszczadach', meta: 'Pakiet 4 dni (3 noce)', from: 990, note: 'Dla grup powyżej 10 osób możliwa negocjacja', url: 'https://bogdankabieszczady.pl/o/sylwester-bieszczady/', a: '2026-12-31', d: '2027-01-03', img: IMG + '/img-540c9c90.jpg' },
+    { id: 'syl', name: 'Sylwester w Bieszczadach', meta: 'Pakiet 4 dni (3 noce)', from: 533, fromTxt: 'od 533 zł / doba', note: 'Dla grup powyżej 10 osób możliwa negocjacja', url: 'https://bogdankabieszczady.pl/o/sylwester-bieszczady/', a: '2026-12-31', d: '2027-01-03', img: IMG + '/img-540c9c90.jpg' },
     { id: 'ferie', name: 'Ferie w Bieszczadach 2027', meta: 'Pobyt 3, 5 lub 7 dni', from: 492, url: 'https://bogdankabieszczady.pl/o/ferie-w-bieszczadach-2027/', a: '2027-01-18', d: '2027-02-28', img: 'https://bogdankabieszczady.pl/wp-content/uploads/2023/09/ferie-zimowe-2022.jpg' }
   ];
   var PKG_BODY = {

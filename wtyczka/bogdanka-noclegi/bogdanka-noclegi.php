@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Bogdanka – Noclegi i rezerwacje (pełna wersja)
  * Description: Strona noclegów: wyszukiwarka z kalendarzem, pokoje, pakiety (Sylwester, ferie), galeria, opinie, FAQ. Rezerwacja jako zapytanie mailem do recepcji – bez płatności. Shortcode: [bogdanka_noclegi]
- * Version: 1.5.9
+ * Version: 1.5.10
  * Author: Bogdanka Bieszczady
  */
 
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('BNR_VER', '1.5.9');
+define('BNR_VER', '1.5.10');
 define('BNR_OPT', 'bnr_settings');
 define('BNR_TPL', 'bnr-osobna.php');
 
