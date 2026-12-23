@@ -232,6 +232,8 @@
 
 // Service departments: one entry per page, with words people use to describe a fault.
 // Add a department here when you add a lift-*.html page, so search can find it.
+var VTG_GP = { repairs: 'lift-repairs-and-servicing.html', mechanical: 'mechanical-lift-repairs.html', electrical: 'electrical-lift-repairs.html', installation: 'lift-installation-and-modernisation.html' };
+function vtgHref(d) { return VTG_GP[d[2]] + '#' + d[0]; }
 var VTG_DEPTS = [
   ['lift-small-repairs', 'Small repairs', 'repairs', 'broken button buttons indicator display lamp light bulb not working stopped stuck fault breakdown out of service switch sensor call quick minor small repair'],
   ['lift-major-repairs', 'Major repairs', 'repairs', 'major big repair overhaul replace component hydraulic valve pump oil leak cylinder jack ram parts downtime planned works'],
@@ -270,8 +272,8 @@ function vtgFind(q) {
 
 // Services page: tabs by specialism and a search that matches a described fault to departments
 (function () {
-  var grid = document.querySelector('.dpx__grid');
-  if (!grid) return;
+  var grid = document.querySelector('.dpx__grid'), box = document.getElementById('dps-q');
+  if (!grid || !box) return;
   var tabs = document.querySelectorAll('.dpf'), tiles = [].slice.call(grid.children), input = document.getElementById('dps-q');
   var note = document.getElementById('dps-n'), empty = document.querySelector('.dpx__empty');
   function setTab(g) {
@@ -322,7 +324,7 @@ function vtgFind(q) {
     }
     res.slice(0, 5).forEach(function (r) {
       var li = document.createElement('li'), a = document.createElement('a'), t = document.createElement('span'), g = document.createElement('span');
-      a.href = r.d[0] + '.html'; t.className = 'srch__t'; t.textContent = r.d[1]; g.className = 'srch__g'; g.textContent = groups[r.d[2]];
+      a.href = vtgHref(r.d); t.className = 'srch__t'; t.textContent = r.d[1]; g.className = 'srch__g'; g.textContent = groups[r.d[2]];
       a.appendChild(t); a.appendChild(g); li.appendChild(a); list.appendChild(li);
     });
   }
@@ -359,8 +361,23 @@ function vtgFind(q) {
     }
     res.slice(0, 4).forEach(function (r) {
       var li = document.createElement('li'), a = document.createElement('a'), t = document.createElement('span'), g = document.createElement('span');
-      a.href = r.d[0] + '.html'; t.className = 'hsr__t'; t.textContent = r.d[1]; g.className = 'hsr__g'; g.textContent = groups[r.d[2]];
+      a.href = vtgHref(r.d); t.className = 'hsr__t'; t.textContent = r.d[1]; g.className = 'hsr__g'; g.textContent = groups[r.d[2]];
       a.appendChild(t); a.appendChild(g); li.appendChild(a); list.appendChild(li);
     });
   });
+})();
+
+// Catalogue and group pages: a link ending in #department opens that department in place
+(function () {
+  function openFromHash() {
+    var id = location.hash.slice(1);
+    if (!id) return;
+    var li = document.getElementById(id);
+    var d = li && li.querySelector('details.dpo');
+    if (!d) return;
+    d.open = true;
+    setTimeout(function () { li.scrollIntoView({ block: 'start' }); }, 30);
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
 })();
