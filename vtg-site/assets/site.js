@@ -381,3 +381,19 @@ function vtgFind(q) {
   window.addEventListener('hashchange', openFromHash);
   openFromHash();
 })();
+
+// Projects mosaic: photos come in one after another as they scroll into view
+(function () {
+  var items = [].slice.call(document.querySelectorAll('.mzg .mz'));
+  if (!items.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  items.forEach(function (el) { el.classList.add('is-wait'); });
+  var mzObs = new IntersectionObserver(function (entries) {
+    var shown = entries.filter(function (e) { return e.isIntersecting; });
+    shown.forEach(function (e, i) {
+      e.target.style.animationDelay = (i * 70) + 'ms';
+      e.target.classList.remove('is-wait'); e.target.classList.add('is-in');
+      mzObs.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  items.forEach(function (el) { mzObs.observe(el); });
+})();
