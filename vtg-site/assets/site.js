@@ -136,7 +136,7 @@
     b.addEventListener('click', function () {
       var f = b.dataset.filter, n = 0;
       btns.forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-      items.forEach(function (it) { var show = f === 'all' || it.dataset.type === f; it.hidden = !show; if (show) n++; });
+      items.forEach(function (it) { var show = f === 'all' || (' ' + (it.dataset.type || '') + ' ').indexOf(' ' + f + ' ') > -1; it.hidden = !show; if (show) n++; });
       if (empty) empty.hidden = n > 0;
       // Hide a block (projects or gallery) when the filter leaves it empty
       document.querySelectorAll('.rzs, .pjs').forEach(function (sec) {
@@ -228,4 +228,119 @@
   var x0 = null;
   box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
   box.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+})();
+
+// Service departments: one entry per page, with words people use to describe a fault.
+// Add a department here when you add a lift-*.html page, so search can find it.
+var VTG_DEPTS = [
+  ['lift-small-repairs', 'Small repairs', 'repairs', 'broken button buttons indicator display lamp light bulb not working stopped stuck fault breakdown out of service switch sensor call quick minor small repair'],
+  ['lift-major-repairs', 'Major repairs', 'repairs', 'major big repair overhaul replace component hydraulic valve pump oil leak cylinder jack ram parts downtime planned works'],
+  ['lift-servicing', 'Servicing and maintenance', 'repairs', 'service servicing maintenance contract planned visit lubrication adjustment check report routine'],
+  ['lift-testing', 'Testing and inspection', 'repairs', 'test testing inspection loler thorough examination insurance insurer safety gear governor overspeed buffer load test weights certificate report'],
+  ['lift-consultation', 'Consultation', 'repairs', 'advice consultation survey condition report quote second opinion compare tender repair or replace budget'],
+  ['lift-monitoring-security', 'Monitoring and security', 'repairs', 'monitoring remote alarm emergency phone telephone autodialler trapped communication access control fob card restricted floor security'],
+  ['lift-shaft-cleaning', 'Shaft and pit cleaning', 'repairs', 'clean cleaning dirty dust debris rubbish oil water pit shaft flooding'],
+  ['lift-rope-replacement', 'Rope replacement and re-roping', 'mechanical', 'rope ropes wire worn broken strands stretched re-roping roping tension suspension hoist'],
+  ['lift-sheaves-pulleys', 'Sheaves and pulleys', 'mechanical', 'sheave sheaves pulley pulleys groove grooves slipping slip traction diverter'],
+  ['lift-bearing-replacement', 'Bearing replacement', 'mechanical', 'bearing bearings noise noisy grinding squeal squeaking humming vibration hot heat play wobble motor'],
+  ['lift-machine-replacement', 'Machine replacement', 'mechanical', 'machine motor gearbox gear traction drive worn new machine replace brake brakes leaking gear oil'],
+  ['lift-guide-rail-alignment', 'Guide rail alignment', 'mechanical', 'guide rail rails shoes rough ride shaking jerky jerking bumpy vibration knocking alignment plumbing brackets'],
+  ['lift-derusting-preservation', 'Derusting and preservation', 'mechanical', 'rust rusty corrosion corroded water damp flood pit steel paint coating preservation mothball'],
+  ['lift-controllers-inverters', 'Controllers and inverters', 'electrical', 'controller control panel inverter drive vfd electrical electric wiring fuse trip tripping error code fault code display power safety circuit relay board pcb levelling stops between floors'],
+  ['lift-installation', 'Lift installation', 'installation', 'new lift install installation passenger goods platform scenic glass building new build'],
+  ['lift-modernisation', 'Modernisation', 'installation', 'modernise modernisation upgrade old obsolete outdated spare parts unavailable replace controller replacement'],
+  ['lift-shaft-preparation', 'Shaft preparation', 'installation', 'shaft preparation builder construction main contractor pit headroom survey measure brackets'],
+  ['lift-fire-stopping', 'Fire stopping', 'installation', 'fire stopping firestopping fire safety compartment seal sealing penetration gaps holes landing door fire rating'],
+  ['lift-door-car-refurbishment', 'Refurbishment of doors and car interiors', 'installation', 'door doors will not close won\'t close not opening opening slow banging noisy door operator motor lock locks rollers track hanger landing car interior cabin panels floor lighting handrail mirror refurbishment refurbish lobby']
+];
+function vtgFind(q) {
+  var words = q.toLowerCase().replace(/[^a-z0-9' -]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 2 && ['the', 'and', 'lift', 'lifts', 'elevator', 'our', 'not', 'has', 'with', 'for', 'very', 'keeps', 'its', 'my', 'is'].indexOf(w) < 0; });
+  if (!words.length) return null;
+  return VTG_DEPTS.map(function (d) {
+    var hay = (d[1] + ' ' + d[3]).toLowerCase().split(/\s+/), score = 0;
+    words.forEach(function (w) {
+      var stem = w.replace(/(ing|ed|es|s|y)$/, '');
+      if (hay.indexOf(w) > -1) score += 3;
+      else if (stem.length > 2 && hay.some(function (h) { return h.indexOf(stem) === 0; })) score += 2;
+    });
+    return { d: d, score: score };
+  }).filter(function (r) { return r.score > 0; }).sort(function (a, b) { return b.score - a.score; })
+    .filter(function (r, i, all) { return r.score >= all[0].score * 0.5; }); // drop weak side matches
+}
+
+// Services page: tabs by specialism and a search that matches a described fault to departments
+(function () {
+  var grid = document.querySelector('.dpx__grid');
+  if (!grid) return;
+  var tabs = document.querySelectorAll('.dpf'), tiles = [].slice.call(grid.children), input = document.getElementById('dps-q');
+  var note = document.getElementById('dps-n'), empty = document.querySelector('.dpx__empty');
+  function setTab(g) {
+    tabs.forEach(function (t) { var on = t.dataset.filter === g; t.classList.toggle('is-on', on); t.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  function show(g) {
+    setTab(g);
+    tiles.forEach(function (li) { li.hidden = g !== 'all' && li.dataset.group !== g; li.style.order = ''; });
+    empty.hidden = true; note.textContent = '';
+  }
+  function search() {
+    var res = vtgFind(input.value);
+    if (!res) { show('all'); return; }
+    setTab('all');
+    var rank = {}; res.forEach(function (r, i) { rank[r.d[0]] = i; });
+    tiles.forEach(function (li) { var r = rank[li.dataset.slug]; li.hidden = r === undefined; li.style.order = r === undefined ? '' : r; });
+    empty.hidden = res.length > 0;
+    note.textContent = res.length ? (res.length === 1 ? '1 department matches' : res.length + ' departments match') : '';
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { input.value = ''; show(t.dataset.filter); }); });
+  input.addEventListener('input', search);
+  function fromHash() {
+    var h = location.hash.slice(1);
+    if (h && document.querySelector('.dpf[data-filter="' + h + '"]')) show(h);
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+
+// Header search: a magnifier button opens a panel that suggests departments as you type
+(function () {
+  var btns = document.querySelectorAll('.vtg-nav__search');
+  if (!btns.length) return;
+  var dlg = document.createElement('div');
+  dlg.className = 'srch'; dlg.hidden = true;
+  dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-labelledby', 'srch-l');
+  dlg.innerHTML = '<div class="srch__box"><div class="srch__top"><label id="srch-l" for="srch-q" class="srch__l">What is wrong with your lift?</label><button type="button" class="srch__x" aria-label="Close search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>' +
+    '<input id="srch-q" class="srch__q" type="search" autocomplete="off" placeholder="For example: doors will not close">' +
+    '<ul class="srch__r" aria-live="polite"></ul><p class="srch__all"><a href="services.html">See all services</a></p></div>';
+  document.body.appendChild(dlg);
+  var q = dlg.querySelector('.srch__q'), list = dlg.querySelector('.srch__r'), opener = null;
+  var groups = { repairs: 'Repairs and service', mechanical: 'Mechanical', electrical: 'Electrical', installation: 'Installation and modernisation' };
+  function render() {
+    var res = vtgFind(q.value);
+    list.textContent = '';
+    if (!res) return;
+    if (!res.length) {
+      var li = document.createElement('li'); li.className = 'srch__none';
+      li.innerHTML = 'No match yet. <a href="contact.html">Describe the fault to us</a> or call +44 7851 751 556.';
+      list.appendChild(li); return;
+    }
+    res.slice(0, 5).forEach(function (r) {
+      var li = document.createElement('li'), a = document.createElement('a'), t = document.createElement('span'), g = document.createElement('span');
+      a.href = r.d[0] + '.html'; t.className = 'srch__t'; t.textContent = r.d[1]; g.className = 'srch__g'; g.textContent = groups[r.d[2]];
+      a.appendChild(t); a.appendChild(g); li.appendChild(a); list.appendChild(li);
+    });
+  }
+  function open(b) { opener = b; dlg.hidden = false; document.documentElement.classList.add('srch-on'); setTimeout(function () { q.focus(); }, 30); }
+  function close() { dlg.hidden = true; document.documentElement.classList.remove('srch-on'); if (opener) opener.focus(); }
+  btns.forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
+  q.addEventListener('input', render);
+  dlg.querySelector('.srch__x').addEventListener('click', close);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') {
+      var f = [].slice.call(dlg.querySelectorAll('button, input, a[href]')), i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
 })();
