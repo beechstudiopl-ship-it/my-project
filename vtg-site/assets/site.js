@@ -115,7 +115,7 @@
 
 // Contact page: area tabs and map zones
 (function () {
-  var tabs = document.querySelectorAll('.mp__tab');
+  var tabs = document.querySelectorAll('.mp__tab[data-region]');
   if (!tabs.length) return;
   function pick(r) {
     tabs.forEach(function (t) { var on = t.dataset.region === r; t.classList.toggle('is-on', on); t.setAttribute('aria-pressed', on ? 'true' : 'false'); });
@@ -291,14 +291,11 @@ function vtgFind(q) {
     empty.hidden = res.length > 0;
     note.textContent = res.length ? (res.length === 1 ? '1 department matches' : res.length + ' departments match') : '';
   }
-  tabs.forEach(function (t) { t.addEventListener('click', function () { input.value = ''; show(t.dataset.filter); }); });
   input.addEventListener('input', search);
-  function fromHash() {
-    var h = location.hash.slice(1);
-    if (h && document.querySelector('.dpf[data-filter="' + h + '"]')) show(h);
-  }
-  window.addEventListener('hashchange', fromHash);
-  fromHash();
+  // Old links such as services.html#mechanical go to the group page
+  var GP = { repairs: 'lift-repairs-and-servicing.html', mechanical: 'mechanical-lift-repairs.html', electrical: 'electrical-lift-repairs.html', installation: 'lift-installation-and-modernisation.html' };
+  var h = location.hash.slice(1);
+  if (GP[h]) location.replace(GP[h]);
 })();
 
 // Header search: a magnifier button opens a panel that suggests departments as you type
@@ -342,5 +339,28 @@ function vtgFind(q) {
       if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
     }
+  });
+})();
+
+// Homepage: describe the fault, get links to matching departments
+(function () {
+  var q = document.getElementById('home-q');
+  if (!q) return;
+  var list = document.getElementById('home-r');
+  var groups = { repairs: 'Repairs and service', mechanical: 'Mechanical', electrical: 'Electrical', installation: 'Installation and modernisation' };
+  q.addEventListener('input', function () {
+    var res = vtgFind(q.value);
+    list.textContent = '';
+    if (!res) return;
+    if (!res.length) {
+      var li = document.createElement('li'); li.className = 'hsr__none';
+      li.innerHTML = 'No match yet. <a href="contact.html">Describe the fault to us</a> or <a href="services.html">see all services</a>.';
+      list.appendChild(li); return;
+    }
+    res.slice(0, 4).forEach(function (r) {
+      var li = document.createElement('li'), a = document.createElement('a'), t = document.createElement('span'), g = document.createElement('span');
+      a.href = r.d[0] + '.html'; t.className = 'hsr__t'; t.textContent = r.d[1]; g.className = 'hsr__g'; g.textContent = groups[r.d[2]];
+      a.appendChild(t); a.appendChild(g); li.appendChild(a); list.appendChild(li);
+    });
   });
 })();

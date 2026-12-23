@@ -1021,3 +1021,20 @@ html.srch-on { overflow: hidden; }
 .dpx .dpt, .dpx .dpg__grid .dpt { background: #f3f4f6; }
 .dpx .dpt:hover, .dpx .dpt:focus-visible { background: #0a6fe0; }
 .vtg-nav__actions .vtg-nav__search { margin-left: -10px; }
+/* Group tabs are links between the catalogue and the group pages */
+.gnav { margin-bottom: var(--head-gap) !important; }
+.gnav a.mp__tab { display: inline-flex; align-items: center; text-decoration: none; }
+.dpx .svp__head { margin-top: 0; }
+/* Homepage fault search under the service groups */
+.dps--home { max-width: none; margin: 56px 0 0; padding-top: 48px; border-top: 1px solid rgba(7,8,10,.12); }
+.dps--home .dps__f { max-width: 760px; }
+.hsr { list-style: none; margin: 12px 0 0; padding: 0; max-width: 760px; }
+.hsr a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(7,8,10,.12); color: var(--ink); text-decoration: none; }
+.hsr a:hover .hsr__t, .hsr a:focus-visible .hsr__t { color: #0a6fe0; }
+.hsr__t { font: 600 18px/1.3 var(--font-sans); }
+.hsr__g { flex: none; font: 400 14px/1.3 var(--font-sans); color: var(--ink-muted); }
+.hsr__none { padding: 16px 0; font: 400 16px/1.5 var(--font-sans); color: var(--ink); }
+.hsr__none a, .hsr__all a { color: #0a6fe0; }
+.hsr__all { margin: 16px 0 0; font: 600 16px/1.4 var(--font-sans); }
+@media (max-width: 720px) { .dps--home { margin-top: 40px; padding-top: 32px; } .hsr a { flex-direction: column; gap: 2px; } }
+.svs__grid .sv__t { white-space: normal; overflow-wrap: break-word; }
